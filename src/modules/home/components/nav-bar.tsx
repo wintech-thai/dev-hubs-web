@@ -34,6 +34,14 @@ const products = [
     href: "https://please-payment.com/",
     logo: "https://please-payment.com/logo.svg",
   },
+  {
+    name: "Please Access",
+    domain: "please-access.com",
+    description: "Wifi hotspot & access management",
+    descriptionTh: "ระบบจัดการผู้ใช้งาน wifi hotspot",
+    href: "https://please-access.com/",
+    logo: "https://please-access.com/logo.svg",
+  },
 ];
 
 const Navbar = () => {
