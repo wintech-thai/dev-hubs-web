@@ -34,7 +34,24 @@ const products = [
     href: "https://please-payment.com/",
     logo: "https://please-payment.com/logo.svg",
   },
+  {
+    name: "Please Access",
+    domain: "please-access.com",
+    description: "Wifi hotspot & access management",
+    descriptionTh: "ระบบจัดการผู้ใช้งาน wifi hotspot",
+    href: "https://please-access.com/",
+    devHref: "https://web-dev.please-access.com/",
+    logo: "https://please-access.com/logo.svg",
+  },
 ];
+
+const useIsDevEnv = () => {
+  const [isDev, setIsDev] = useState(false);
+  React.useEffect(() => {
+    setIsDev(window.location.hostname.startsWith("web-dev."));
+  }, []);
+  return isDev;
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +75,9 @@ const Navbar = () => {
   }, []);
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
+  const isDevEnv = useIsDevEnv();
+  const productHref = (p: (typeof products)[number]) =>
+    isDevEnv && p.devHref ? p.devHref : p.href;
 
   const linksStart = [
     { name: t.nav.about, link: AppRoute.home + "#about" },
@@ -175,7 +195,7 @@ const Navbar = () => {
                           {products.map((p) => (
                             <a
                               key={p.name}
-                              href={p.href}
+                              href={productHref(p)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="group flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-slate-700/60 transition-all duration-200"
@@ -382,7 +402,7 @@ const Navbar = () => {
                           {products.map((p) => (
                             <a
                               key={p.name}
-                              href={p.href}
+                              href={productHref(p)}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setIsOpen(false)}
